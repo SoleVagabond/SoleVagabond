@@ -10,9 +10,11 @@ A group of independently configured Windows, Linux and connected consumer device
 
 - **Device interoperability:** authenticated local-network controls for two Vizio televisions and an LG webOS television, using each device family's appropriate protocol. Reused the existing Vizio CLI instead of replacing it, and installed a separate minimal LG client.
 - **Usable controls:** a small desktop remote with input selection, directional controls, settings, volume, keyboard shortcuts and visible command status. It delegates to the local Linux toolbox and runs only when opened. No new persistent remote-control service or public endpoint.
+- **Network transition:** moved the LG from wired Ethernet to Wi-Fi; found the new address through targeted local discovery, verified the same device model and wireless hardware identity, and restored the existing remote pairing without re-enrollment.
 - **Fault isolation:** compared matching TV models and firmware, distinguished input visibility, HDMI negotiation, CEC and startup behavior, and separated a failed physical remote from an accessible network interface.
 - **Resilient transfer:** replaced an unreliable all-at-once file copy with an exclusive, resume-aware worker. It uses bounded chunks, verifies the destination length before advancing, preserves previously verified files and reports actual measured progress. Authentication, file contents and local addresses are intentionally omitted.
 - **Standalone Linux appliance:** added a terminal-first launcher for the existing Raspberry Pi toolbox, including health checks, storage and file inspection, repair references and device-control help. Maintained existing network and service configurations without introducing additional always-on daemons.
+- **Backup validation:** created two encrypted incremental snapshots of an allowlisted toolbox, ran a complete repository integrity check, restored all 16 selected files into an isolated directory, and confirmed byte-for-byte equality. The repository is currently on the same storage device, so this demonstrates recovery from accidental changes rather than disk-disaster resilience.
 - **Windows diagnostics:** measured disk, CPU, memory and startup behavior; identified an obsolete background application generating sustained I/O; disabled its two startup triggers while preserving the source and data. Ran a controlled memory/CPU workload and installed a verified signed Python runtime alongside an incomplete older installation.
 
 ## Verification and limitations
@@ -21,7 +23,9 @@ A group of independently configured Windows, Linux and connected consumer device
 | --- | --- | --- |
 | Local TV control | Pairing survived reconnect; input switching and on-screen settings confirmed by the operator. | Some native picture settings are read-only or reject direct writes. No hardware fault diagnosis is claimed. |
 | Transfer reliability | Multiple files completed after the resumable worker was introduced; progress was based on bytes actually transferred. | Destination length verification is not interchangeable with end-to-end checksum verification. Overall transfer was still in progress at the recording date. |
-| Linux appliance | Existing services remained operational; terminal launcher and selected read-only commands passed smoke tests. | Voice agents and multi-machine orchestration remain separate work. |
+| Linux appliance | Existing services remained operational; terminal launcher, health history, device map, and backup-readiness commands passed smoke tests. | Voice agents and multi-machine orchestration remain separate work. |
+| Backup and restoration | Both incremental snapshots passed full integrity checks; all 16 designated files were restored and compared successfully. | Same-device snapshots are not a substitute for a separate backup destination. |
+| Wireless transition | The existing LG remote worked after switching to Wi-Fi and updating its verified address. | No public network access was enabled. |
 | Laptop diagnostics | Short two-thread in-memory workload completed without a new firmware throttling event; storage activity remained low during the test. | This is not a full sustained-load or thermal certification; a real temperature sensor was unavailable. |
 
 ## What this demonstrates
