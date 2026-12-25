@@ -26,7 +26,9 @@ Much of the work is behind the results page—handling duplicates, distinguishin
 
 [Read the case study](https://solevagabond.github.io/job-discovery.html). The application runs locally; public hosting is pending. Source, configuration and member records remain private.
 
-Next.js · Node.js · SQLite · Redis · data imports and account workflows
+Original: Next.js · Node.js · SQLite · Redis · data imports and account workflows
+
+A newer local iteration uses React/TypeScript and Express/SQLite, with search, source-specific freshness checks, listing provenance and safer import behavior. It remains in development; private source and data are not linked publicly.
 
 ### [SentinelNode](https://github.com/SoleVagabond/sentinel-node)
 
@@ -37,6 +39,19 @@ A failed alert delivery is tracked separately from the monitored service's healt
 [Download and run](https://github.com/SoleVagabond/sentinel-node/releases/tag/v1.0.0) · [Setup guide](https://github.com/SoleVagabond/sentinel-node/blob/main/release/QUICKSTART.md) · [Recorded browser lab](https://solevagabond.github.io/lab.html)
 
 Python · SQLite · scheduled HTTP checks · webhook delivery and recovery
+
+### [Connected systems lab and troubleshooting](case-studies/connected-systems-lab.md)
+
+A personal, AI-assisted systems project focused on making existing hardware useful and reliable before adding new infrastructure.
+
+- Authenticated local controls for Vizio and LG televisions, including verified input switching, on-screen settings and a lightweight desktop remote.
+- A Raspberry Pi terminal toolbox for on-demand network, service, storage and repair utilities, without adding unnecessary background services.
+- A resumable file-transfer worker with bounded chunks, destination-size checks and measured progress.
+- Windows performance and startup diagnostics, including a controlled workload test and recovery of an incomplete Python environment.
+
+[Read the case study and verification boundaries](case-studies/connected-systems-lab.md). This is a personal lab, not a production deployment; private credentials, network details and file contents remain private.
+
+Python · PowerShell · Linux · local HTTPS/WebSocket APIs · SSH · troubleshooting and recovery
 
 ## Beyond the featured projects
 
