@@ -38,3 +38,5 @@ A group of independently configured Windows, Linux and connected consumer device
 The work emphasizes troubleshooting by evidence: reproduce the fault, separate observed facts from assumptions, make a narrowly scoped and reversible change, confirm the result, and document what remains unproven. The implementation was assisted by AI coding and research tools; the operator defined the workflows, tested behavior on the actual equipment, and directed changes and recovery decisions.
 
 This is a local personal lab, not a production deployment or commercial client engagement. Private credentials, device identifiers, network addresses, personal data and local file contents are not published.
+
+For help with a similar workflow, see the [file or backup automation service on Contra](https://contra.com/s/rR3Y2AUR-fix-one-repetitive-file-or-backup-task).
